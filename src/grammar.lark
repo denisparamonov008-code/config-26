@@ -1,0 +1,21 @@
+// Грамматика учебного конфигурационного языка, вариант 26.
+// Вход: файл. Выход: TOML-файл. Числа только с экспонентой.
+
+start: statement*
+
+statement: const_def | expr_stmt
+
+const_def: "const" NAME "=" value
+expr_stmt: value
+
+value: number | array | ref
+
+array: "#(" [value ("," value)*] ")"
+ref: ".{" NAME "}."
+
+NAME: /[A-Z]+/
+NUMBER: /[+-]?[0-9]+\.?[0-9]*[eE][+-]?[0-9]+/
+
+number: NUMBER
+
+%ignore /[ \t\r\n]+/

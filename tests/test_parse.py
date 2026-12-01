@@ -1,0 +1,35 @@
+"""Тесты грамматики: разбор без вычисления значений."""
+
+import unittest
+
+from cfgparse import ConfigError, parse
+
+
+class TestParse(unittest.TestCase):
+    """Дерево строится для всех конструкций языка."""
+
+    def test_all_constructs(self):
+        """Число, массив, имя и ссылка разбираются."""
+        text = ("const A = #( 1.5e0, .{B}. )\n"
+                "const B = -2.5E-2\n"
+                ".{A}.\n")
+        tree = parse(text)
+        self.assertEqual(tree.data, "start")
+
+    def test_nested_arrays(self):
+        """Вложенные массивы разбираются."""
+        tree = parse("const M = #( 1e0, #( 2e0 ) )\n")
+        self.assertEqual(tree.data, "start")
+
+    def test_broken_number(self):
+        """Число без экспоненты отвергается."""
+        with self.assertRaises(ConfigError):
+            parse("const A = 1.5\n")
+
+    def test_empty_ok(self):
+        """Пустой ввод разбирается в пустое дерево."""
+        self.assertEqual(parse("").children, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
