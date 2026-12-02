@@ -22,9 +22,16 @@ class TestParse(unittest.TestCase):
         self.assertEqual(tree.data, "start")
 
     def test_broken_number(self):
-        """Число без экспоненты отвергается."""
-        with self.assertRaises(ConfigError):
+        """Число без экспоненты отвергается с подсказкой."""
+        with self.assertRaises(ConfigError) as ctx:
             parse("const A = 1.5\n")
+        self.assertIn("экспонентой", str(ctx.exception))
+
+    def test_hint_number(self):
+        """Голое число из примера даёт подсказку."""
+        with self.assertRaises(ConfigError) as ctx:
+            parse("220\n")
+        self.assertIn("экспонентой", str(ctx.exception))
 
     def test_empty_ok(self):
         """Пустой ввод разбирается в пустое дерево."""
