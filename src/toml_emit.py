@@ -17,10 +17,17 @@ def emit_value(value):
     return format_number(value)
 
 
-def dump(constants, results):
-    """Превратить константы и итоги в текст TOML."""
-    lines = ["results = %s" % emit_value(results), ""]
-    lines.append("[constants]")
+def dump_table(constants):
+    """Превратить словарь констант в строки TOML-таблицы."""
+    lines = ["", "[constants]"]
     for name in constants:
         lines.append("%s = %s" % (name, emit_value(constants[name])))
+    return lines
+
+
+def dump(constants, results, show_constants=False):
+    """Превратить константы и итоги в текст TOML."""
+    lines = ["results = %s" % emit_value(results)]
+    if show_constants:
+        lines.extend(dump_table(constants))
     return "\n".join(lines) + "\n"

@@ -22,7 +22,10 @@
 Настройки задаются только ключами командной строки:
 
 - `--input` — путь к входному файлу (обязательный);
-- `--output` — путь к выходному TOML-файлу (обязательный).
+- `--output` — путь к выходному TOML-файлу (обязательный);
+- `--constants on/off` — `on` дописывает в выход таблицу
+  объявленных констант; по умолчанию `off`, и выход содержит
+  только вычисленные значения: числа и массивы.
 
 Модули:
 
@@ -58,6 +61,17 @@ PYTHONPATH=src python3 -m tool --input examples/game.cfg --output game.toml
 
 ```toml
 results = [320.0, [15.0, 25.0, 37.5]]
+```
+
+С ключом `--constants on` в конец дописывается таблица констант:
+
+```sh
+PYTHONPATH=src python3 -m tool --input examples/game.cfg --output game.toml --constants on
+```
+
+```toml
+results = [320.0, [15.0, 25.0, 37.5]]
+
 [constants]
 MAXSPEED = 320.0
 PILOT = 7.0
