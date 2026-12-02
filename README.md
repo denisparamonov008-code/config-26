@@ -34,10 +34,11 @@
 - `src/model.py`: `evaluate(tree)` возвращает словарь констант
   и список значений верхних выражений. Ссылки вперёд разрешаются,
   кольца и неизвестные имена дают ошибку;
-- `src/toml_emit.py`: `dump(constants, results)` превращает данные
-  в текст TOML без сторонних библиотек;
-- `src/tool.py`: `translate(text)` связывает разбор и вывод,
-  `run_file(input, output)` читает вход и пишет выход.
+- `src/toml_emit.py`: `dump(constants, results, show_constants)`
+  превращает данные в текст TOML без сторонних библиотек;
+- `src/tool.py`: `translate(text, show_constants)` связывает разбор
+  и вывод, `run_file(input, output, show_constants)` читает вход
+  и пишет выход.
 
 ## Сборка проекта и запуск тестов
 
