@@ -36,6 +36,11 @@ class TestValues(unittest.TestCase):
         self.assertEqual(out, [("result_1", [1.0]),
                                ("result_2", 2.0)])
 
+    def test_plain_number(self):
+        """Обычное число без экспоненты считается."""
+        out = run("const A = 220\n.{A}.\n")
+        self.assertEqual(out, [("A", 220.0)])
+
 
 class TestErrors(unittest.TestCase):
     """Ошибки вычисления понятны."""
